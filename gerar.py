@@ -62,6 +62,7 @@ def render(lang, text, models, cases, video):
             f' title="{t("video")}" allowfullscreen></iframe>'
             f'<p><a href="https://www.youtube.com/watch?v={escape(video_id)}">{t("video_open")}</a></p>'
         )
+    video_nav = f'<a href="#video">{t("video")}</a>' if video else ""
     return f"""<!doctype html>
 <html lang="{html_lang}">
 <head>
@@ -77,7 +78,7 @@ def render(lang, text, models, cases, video):
 <a class="skip" href="#conteudo">{t('skip')}</a>
 <header><nav class="wrap">
 <div class="nav-links"><a class="brand" href="https://inema.club/">INEMA.CLUB</a><a class="pro" href="https://inema.pro/">PRO</a></div>
-<div class="nav-links"><a href="#modelos">{t('catalog')}</a><a href="#comecar">{t('test')}</a><a href="#video">{t('video')}</a></div>
+<div class="nav-links"><a href="#modelos">{t('catalog')}</a><a href="#comecar">{t('test')}</a>{video_nav}</div>
 <div class="langs">{langs}<button class="icon" id="theme" aria-label="{t('toggle')}" title="{t('toggle')}" type="button">◐</button></div>
 </nav></header>
 <main class="wrap" id="conteudo">
@@ -93,16 +94,16 @@ def render(lang, text, models, cases, video):
 <a href="https://platform.claude.com/docs/en/models/fable-5-2/whats-new-fable-5-2">Claude Fable 5.2</a>
 <a href="https://platform.claude.com/docs/en/models/overview">Claude Opus 4.8</a>
 <a href="https://www.kimi.com/">Kimi K3</a></div></section>
-<section id="passos"><h2>{t('roadmap')}</h2><img class="grade" src="{asset('grade.jpg')}" alt="" width="1400" height="788" loading="lazy"><ol class="steps">{steps}</ol></section>
+<section id="passos"><h2>{t('roadmap')}</h2><img class="grade" src="{asset('grade.jpg')}" alt="" width="1400" height="788" loading="lazy"><ol class="steps">{steps}</ol><p>{t('local_start')} <a href="https://ollama.com/download">Ollama</a></p></section>
 <section id="comecar"><h2>{t('test')}</h2><p>{t('test_intro')}</p>
-<div class="test-box"><label for="case">{t('test')}</label> <select id="case">{options}</select>
+<div class="test-box"><label for="case">{t('case')}</label> <select id="case">{options}</select>
 <blockquote id="prompt">{escape(text['prompts'][0])}</blockquote>
 <button type="button" id="copy">{t('copy')}</button> <span id="copy-status" role="status"></span>
 <div class="fields">{answers}</div><button class="primary" id="check" type="button">{t('evaluate')}</button>
 <details><summary>{t('expected')}</summary><pre id="expected"></pre></details></div></section>
 <section id="prova"><h2>{t('reading')}</h2><p>{t('figures')}</p></section>
 <section id="video"><h2>{t('video')}</h2>{video_html}</section>
-<section><h2>{t('end')}</h2><p><a href="{REPO}">{t('technical')}</a></p></section>
+<section><h2>{t('end')}</h2><div class="actions"><a class="button primary" href="#comecar">{t('test')}</a><a href="{REPO}">{t('technical')}</a></div></section>
 </main>
 <footer><div class="wrap"><a class="brand" href="https://inema.club/">INEMA.CLUB</a> · <a href="{REPO}">{t('repo')}</a></div></footer>
 <script type="application/json" id="settings">{payload}</script>

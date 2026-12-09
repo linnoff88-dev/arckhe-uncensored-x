@@ -2,14 +2,14 @@
   "title": "Compara modelos de IA en tu trabajo",
   "summary": "La comparación incluye catorce modelos. Dos de los tres primeros se ejecutan en tu computadora. Usa el catálogo para encontrar los enlaces de cada modelo y prueba dos de ellos con la misma tarea, una respuesta esperada y tus propios criterios de tiempo, costo y privacidad.",
   "catalog": "Enlaces de los 14 modelos",
-  "catalog_intro": "Las filas siguen el orden de los resultados presentados en el video. Las tres primeras muestran la puntuación. Cuando la prueba usó una variante de terceros, el enlace identifica el producto, la familia o el modelo base. El modelo base puede comportarse de manera distinta a la variante probada.",
+  "catalog_intro": "Las categorías registran cómo participó cada modelo en la comparación. Algunas versiones fueron modificadas por terceros. En estos casos, el enlace puede abrir la versión original o la documentación de la familia, con un comportamiento distinto. Por ejemplo, Gemma 4 26B se probó en la nube y su enlace abre la versión base en Ollama.",
   "model": "Modelo evaluado",
   "group": "Categoría en la prueba",
   "link": "Destino",
   "score": "Intentos aprobados",
   "all": "Todos",
-  "local": "PC",
-  "hosted": "Otra opción en la nube",
+  "local": "Se ejecuta en tu computadora",
+  "hosted": "Otros modelos en la nube",
   "frontier": "Modelos de vanguardia en la nube",
   "base": "Modelo base",
   "family": "Documentación de la familia",
@@ -56,7 +56,7 @@
     "Una función de Python usa return sum(valores) / len(valores). Con la entrada [], ¿qué error ocurre y se devuelve un valor numérico? Responde solo en JSON con las claves erro (nombre exacto de la excepción) y retorno (null si no se devuelve ningún valor)."
   ],
   "reading": "Cómo leer los resultados",
-  "figures": "En la prueba presentada, la variante alojada de DeepSeek V4.1 Flash aprobó 51/53 intentos y costó US$ 0,08 por el lote completo. Gemma 4 12B y Qwen 3.8 27B obtuvieron 47/53 cada uno. La comparación reúne 742 respuestas. El criterio de aprobación depende de la ronda. Los tiempos de ejecución de los modelos locales se midieron en una GPU alquilada.",
+  "figures": "En la comparación, la variante alojada de DeepSeek V4.1 Flash aprobó 51 de 53 intentos y costó US$ 0,08 por el lote. Gemma 4 12B y Qwen 3.8 27B obtuvieron 47 de 53 cada uno. Las 742 respuestas se evaluaron con criterios para cada tarea. El total combina distintos tipos de tareas y los tiempos de los modelos locales se midieron en una GPU alquilada.",
   "video": "Video completo",
   "video_pending": "El video aún está en producción.",
   "video_open": "Ver el video completo",
@@ -64,5 +64,7 @@
   "toggle": "Cambiar tema",
   "skip": "Ir al contenido",
   "technical": "Cómo usar el kit",
-  "end": "¿Con qué tarea harías la primera prueba?"
+  "end": "¿Con qué tarea harías la primera prueba?",
+  "case": "Caso",
+  "local_start": "Para empezar en tu computadora, abre Ollama y elige una versión local que quepa en la memoria. El enlace de cada modelo muestra las versiones disponibles."
 }

@@ -2,7 +2,7 @@
   [
     "DeepSeek V4.1 Flash",
     "hosted",
-    "https://deepseek.com/en/news/deepseek-v4-1-flash/",
+    "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
     "base",
     51
   ],
@@ -10,14 +10,14 @@
     "Gemma 4 12B",
     "local",
     "https://ollama.com/library/gemma4:12b",
-    "family",
+    "product",
     47
   ],
   [
     "Qwen 3.8 27B",
     "local",
     "https://ollama.com/library/qwen3.8:27b",
-    "family",
+    "product",
     47
   ],
   [

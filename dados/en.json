@@ -2,14 +2,14 @@
   "title": "Compare AI models for your work",
   "summary": "The comparison covers 14 models. Two of the top three run on a PC. Use the catalog to find each model’s link, then test two models on the same task using an answer key and your own criteria for time, cost, and privacy.",
   "catalog": "Links to all 14 models",
-  "catalog_intro": "The rows follow the rankings shown in the video. Scores are shown for the top three. When the test used a third-party variant, the link points to the product, model family, or base model. A linked base model may behave differently from the variant tested.",
+  "catalog_intro": "The categories record how each model appeared in the comparison. Some versions were modified by third parties. In those cases, the link may lead to the original version or family documentation, with different behavior. For example, Gemma 4 26B was tested in the cloud, and its link opens the base version on Ollama.",
   "model": "Model tested",
   "group": "Test category",
   "link": "Link destination",
   "score": "Passes",
   "all": "All",
-  "local": "PC",
-  "hosted": "Other cloud offering",
+  "local": "Runs on your computer",
+  "hosted": "Other hosted models",
   "frontier": "Frontier cloud model",
   "base": "Base model",
   "family": "Model family documentation",
@@ -56,7 +56,7 @@
     "A Python function uses return sum(valores) / len(valores). For the input [], what error occurs, and is a numeric value returned? Respond only with JSON using the keys erro (the exact exception name) and retorno (null if no value is returned)."
   ],
   "reading": "How to read the results",
-  "figures": "In the test shown, the hosted variant of DeepSeek V4.1 Flash passed 51/53 attempts and cost US$0.08 for the batch. Gemma 4 12B and Qwen 3.8 27B each scored 47/53. The comparison includes 742 responses. The passing criteria vary by round, and runtimes for local models were measured on a rented GPU.",
+  "figures": "In the comparison, the hosted DeepSeek V4.1 Flash variant passed 51/53 attempts and cost US$0.08 for the batch. Gemma 4 12B and Qwen 3.8 27B each scored 47/53. The 742 responses were judged using criteria specific to each task. The total mixes different kinds of tasks, and local model runtimes were measured on a rented GPU.",
   "video": "Full video",
   "video_pending": "The video is still in production.",
   "video_open": "Watch the full video",
@@ -64,5 +64,7 @@
   "toggle": "Toggle theme",
   "skip": "Skip to content",
   "technical": "How to use the kit",
-  "end": "Which task would you test first?"
+  "end": "Which task would you test first?",
+  "case": "Case",
+  "local_start": "To get started on your computer, open Ollama and choose a local version that fits in memory. Each model link lists the available versions."
 }
