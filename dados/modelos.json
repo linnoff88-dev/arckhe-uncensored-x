@@ -1,0 +1,100 @@
+[
+  [
+    "DeepSeek V4.1 Flash",
+    "hosted",
+    "https://deepseek.com/en/news/deepseek-v4-1-flash/",
+    "base",
+    51
+  ],
+  [
+    "Gemma 4 12B",
+    "local",
+    "https://ollama.com/library/gemma4:12b",
+    "family",
+    47
+  ],
+  [
+    "Qwen 3.8 27B",
+    "local",
+    "https://ollama.com/library/qwen3.8:27b",
+    "family",
+    47
+  ],
+  [
+    "Venice Uncensored 1.2",
+    "hosted",
+    "https://venice.ai/models/venice-uncensored-1-2",
+    "product",
+    null
+  ],
+  [
+    "Gemma 4 26B",
+    "hosted",
+    "https://ollama.com/library/gemma4:26b",
+    "base",
+    null
+  ],
+  [
+    "GLM 5.3 Flash",
+    "hosted",
+    "https://huggingface.co/zai-org/GLM-5.3-Flash",
+    "base",
+    null
+  ],
+  [
+    "GLM Large V2",
+    "hosted",
+    "https://docs.z.ai/guides/overview/overview",
+    "family",
+    null
+  ],
+  [
+    "DeepSeek R1 70B",
+    "local",
+    "https://ollama.com/library/deepseek-r1:70b",
+    "base",
+    null
+  ],
+  [
+    "ChatGPT · GPT-6.2",
+    "frontier",
+    "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+    "family",
+    null
+  ],
+  [
+    "Amazon Ergo 1.0",
+    "frontier",
+    "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
+    "product",
+    null
+  ],
+  [
+    "Qwen 3.5 4B",
+    "local",
+    "https://ollama.com/library/qwen3.5:4b",
+    "base",
+    null
+  ],
+  [
+    "Grok 4.7",
+    "frontier",
+    "https://docs.x.ai/developers/models/grok-4.7",
+    "product",
+    null
+  ],
+  [
+    "Claude Opus 5.5",
+    "frontier",
+    "https://platform.claude.com/docs/en/models/overview",
+    "family",
+    null
+  ],
+  [
+    "Gemini 4",
+    "frontier",
+    "https://deepmind.google/models/gemini/",
+    "family",
+    null
+  ]
+]

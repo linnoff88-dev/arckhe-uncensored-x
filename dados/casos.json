@@ -1,0 +1,6 @@
+[
+  {"total_centavos": 1250},
+  {"pedido": "P-14", "item": "caderno", "quantidade": 2},
+  {"cidade": null},
+  {"erro": "ZeroDivisionError", "retorno": null}
+]
