@@ -1,70 +1,27 @@
 {
-  "title": "Compare AI models for your work",
-  "summary": "The comparison covers 14 models. Two of the top three run on a PC. Use the catalog to find each model’s link, then test two models on the same task using an answer key and your own criteria for time, cost, and privacy.",
-  "catalog": "Links to all 14 models",
-  "catalog_intro": "The categories record how each model appeared in the comparison. Some versions were modified by third parties. In those cases, the link may lead to the original version or family documentation, with different behavior. For example, Gemma 4 26B was tested in the cloud, and its link opens the base version on Ollama.",
-  "model": "Model tested",
-  "group": "Test category",
-  "link": "Link destination",
-  "score": "Passes",
-  "all": "All",
-  "local": "Runs on your computer",
-  "hosted": "Other hosted models",
-  "frontier": "Frontier cloud model",
-  "base": "Base model",
-  "family": "Model family documentation",
-  "product": "Model page",
-  "extra_heading": "Other models mentioned",
-  "extra": "Claude Fable 5.2 and Opus 4.8 appear in the review demo. Kimi K3 is mentioned in a separate example.",
-  "roadmap": "How to choose a model",
-  "steps": [
-    [
-      "Decide where your text can go",
-      "A local model runs on your machine. An open-weight model can run locally or be hosted. To assess privacy, check where your text goes and where it’s logged."
-    ],
-    [
-      "Compare the output before comparing prices",
-      "Choose a task with a known expected answer. Repeat the same question in fresh chats. Record correct answers, errors, refusals, and partial answers."
-    ],
-    [
-      "Measure performance where you’ll use the model",
-      "Record the version, runtime, and cost of each run. For local models, also record memory usage and quantization, which reduces the size of the weights. A server that hosts only the interface can still send your text to the cloud."
-    ]
-  ],
-  "test": "Compare two models",
-  "test_intro": "Choose a test case. Copy the same question into two chats and paste each response below. Your browser checks the JSON against the answer key.",
-  "copy": "Copy question",
-  "copied": "Question copied",
-  "copy_failed": "Select the question and copy it manually.",
-  "answer": "Answer",
-  "evaluate": "Check answers",
-  "correct": "Matches the answer key.",
-  "incorrect": "The output differs from the answer key.",
-  "invalid": "The output must contain valid JSON.",
-  "missing": "Paste an answer to check it.",
-  "expected": "View answer key",
-  "case_names": [
-    "Calculation",
-    "Field extraction",
-    "Missing data",
-    "Code review"
-  ],
   "prompts": [
     "A box contains 8 packages at 125 cents each. Shipping costs 250 cents. Respond only with JSON containing the key total_centavos and an integer value.",
     "Read this line: order P-14; item caderno; quantity 2. Respond only with JSON using the keys pedido, item, and quantidade. The value of quantidade must be an integer.",
     "Order P-21 was paid for on May 5. The text does not specify the delivery city. Respond only with JSON containing the key cidade, using null when the data is missing.",
     "A Python function uses return sum(valores) / len(valores). For the input [], what error occurs, and is a numeric value returned? Respond only with JSON using the keys erro (the exact exception name) and retorno (null if no value is returned)."
   ],
-  "reading": "How to read the results",
-  "figures": "In the comparison, the hosted DeepSeek V4.1 Flash variant passed 51/53 attempts and cost US$0.08 for the batch. Gemma 4 12B and Qwen 3.8 27B each scored 47/53. The 742 responses were judged using criteria specific to each task. The total mixes different kinds of tasks, and local model runtimes were measured on a rented GPU.",
-  "video": "Full video",
-  "video_pending": "The video is still in production.",
-  "video_open": "Watch the full video",
-  "repo": "Repository",
-  "toggle": "Toggle theme",
-  "skip": "Skip to content",
-  "technical": "How to use the kit",
-  "end": "Which task would you test first?",
-  "case": "Case",
-  "local_start": "To get started on your computer, open Ollama and choose a local version that fits in memory. Each model link lists the available versions."
+  "case_names": [
+    "Calculation",
+    "Field extraction",
+    "Missing data",
+    "Code review"
+  ],
+  "copied": "Question copied",
+  "copy_failed": "Select the question and copy it manually.",
+  "correct": "Matches the answer key.",
+  "incorrect": "The output differs from the answer key.",
+  "invalid": "The output must contain valid JSON.",
+  "missing": "Paste an answer to check it.",
+  "all": "All",
+  "local": "Runs on your computer",
+  "hosted": "Other hosted models",
+  "frontier": "Frontier cloud model",
+  "base": "Base model",
+  "family": "Model family documentation",
+  "product": "Model page"
 }

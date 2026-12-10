@@ -1,27 +1,45 @@
 # Uncensored X
 
-[Português](README.md) · [English](README.en.md) · [Español](README.es.md)
+[![Uncensored X: la IA correcta para tu tarea](guia/assets/banner-es.jpg)](https://inematds.github.io/uncensored-x/guia/es/)
 
-[![Uncensored X](guia/assets/hero.jpg)](https://inematds.github.io/uncensored-x/guia/es/)
+**🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
-[Abrir la guía y el laboratorio](https://inematds.github.io/uncensored-x/guia/es/)
+> Cada semana, IA nueva. No sabes cuál usar. **Prueba dos en tu tarea.**
 
 ## Qué es
 
-Uncensored X reúne los 14 modelos de la comparativa en un catálogo con enlaces y ofrece un laboratorio para evaluar dos respuestas a la misma tarea. Cuatro ejercicios de texto verifican una salida JSON comparándola con el resultado esperado. El laboratorio se ejecuta en el navegador y puedes pegar las respuestas de los modelos que quieras comparar.
+Quieres saber qué IA acierta tu tarea antes de pagar por ella o de mandar tus datos afuera. Este kit gratuito trae tres cosas: **los enlaces de los modelos** (los 14 de la comparativa, cada uno con su enlace y dónde funciona: nube de punta, otros modelos en la nube o en la computadora); **el laboratorio** (cuatro preguntas con referencia: pegas la respuesta de dos IA y la página la verifica); y **las preguntas correctas** (por dónde circula tu texto, qué mide el marcador y qué no mide). Todo funciona en el navegador. Solo necesitas acceso a dos IA para comparar.
 
-En la comparativa, la variante alojada de DeepSeek V4.1 Flash aprobó 51 de 53 pruebas, mientras que Gemma 4 12B y Qwen 3.8 27B aprobaron 47 de 53 cada uno. Estas cifras corresponden a las condiciones y los criterios de evaluación de la prueba presentada. La guía indica qué enlaces llevan a versiones base y cuáles a familias de modelos.
+## 📖 Guía
+
+Guía completa (qué es, para quién, enlaces de los modelos, laboratorio y preguntas): **https://inematds.github.io/uncensored-x/guia/es/**
+
+## Empieza con tu IA
+
+Abre Claude Code o Codex en una carpeta tuya y pega:
+
+```text
+Lee el repositorio https://github.com/inematds/uncensored-x (el README, la lista de modelos y los casos del laboratorio). Explícame en lenguaje sencillo qué hacen el catálogo y el laboratorio. Después pregúntame qué tarea de mi trabajo quiero probar y si el texto de esa tarea puede salir de mi computadora. Con mis respuestas, sugiere dos modelos del catálogo para comparar y dime por qué. No instales ni cambies nada antes de mi sí. Con mi sí: ayúdame a escribir una pregunta de mi tarea con la respuesta esperada en JSON, en el mismo formato de los casos del kit, para hacer la misma prueba en los dos modelos. Si quiero ejecutar un modelo en mi computadora, revisa antes cuánta memoria tengo y qué versión cabe.
+```
+
+En la comparativa, la variante alojada de DeepSeek V4.1 Flash aprobó 51/53 (US$ 0,08 por el lote), y Gemma 4 12B y Qwen 3.8 27B, que funcionan en la computadora, 47/53 cada uno. Las 742 respuestas se evaluaron con criterios que variaban por tarea; las cifras describen las condiciones de esa prueba. La guía indica qué enlaces llevan a la versión base y cuáles a la documentación de la familia.
 
 ## El proceso, de principio a fin
 
-1. Abre la sección **Enlaces de los 14 modelos** y elige dos candidatos.
-2. Copia el mismo enunciado en ambos chats. Usa una conversación nueva en cada uno.
-3. Pega las dos respuestas en el laboratorio y presiona **Verificar respuestas**.
-4. Compara qué tan correctas son las respuestas y anota por separado el tiempo, el costo y la versión del modelo.
+Quién lo hace: 🧠 tú · ⚙️ script · 🤖 Claude Code/Codex.
+
+1. 🧠 Abre la sección **Los enlaces de los modelos** de la guía y elige dos candidatos (filtro: nube de punta, otros modelos en la nube, funciona en la computadora).
+2. 🧠 En el **laboratorio**, elige un caso, copia la pregunta y pégala en los dos chats, cada uno en una conversación nueva.
+3. ⚙️ Pega las dos respuestas y haz clic en **Verificar respuestas**: `guia/assets/guia.js` compara el JSON con la referencia, en el navegador.
+4. 🧠 Anota el tiempo, el costo y la versión de cada modelo y repite con una tarea de tu trabajo.
+5. 🤖 (opcional) Con el pedido de arriba, la IA escribe un caso tuyo en el mismo formato; ⚙️ `python3 gerar.py` lo pone en el laboratorio.
+6. 🧠 Para publicar cambios: commit + push (GitHub Pages sirve la raíz; la guía está en `/guia/`).
+
+---
 
 ## Instalación técnica
 
-El kit usa Python 3.9 o posterior para generar páginas estáticas. Puedes abrir las páginas existentes directamente en el navegador.
+El kit usa Python 3.9 o posterior solo para actualizar las páginas a partir de `dados/`. Las páginas se abren directamente en el navegador.
 
 ```sh
 git clone https://github.com/inematds/uncensored-x.git
@@ -30,7 +48,13 @@ python3 gerar.py
 python3 -m http.server 8000
 ```
 
-Abre `http://localhost:8000/guia/`. Los destinos de los enlaces están en `dados/modelos.json`, los textos en `dados/pt.json`, `dados/en.json` y `dados/es.json`, y las respuestas esperadas en `dados/casos.json`. Si modificas un caso, actualiza el enunciado en los tres idiomas y vuelve a generar las páginas.
+Abre `http://localhost:8000/guia/es/`.
+
+- **Archivos:** los destinos están en `dados/modelos.json`, los textos del laboratorio y de las etiquetas en `dados/pt.json`, `dados/en.json` y `dados/es.json`, y la referencia en `dados/casos.json`.
+- **Qué hace `gerar.py`:** el texto de la guía (`guia/index.html`, `guia/en/`, `guia/es/`) se escribe a mano en el estándar INEMA v2. El script solo reemplaza lo que está entre las marcas `<!-- GERADO:tabela -->`, `<!-- GERADO:casos -->` y `<!-- GERADO:settings -->` (filas de la tabla, opciones del laboratorio y el JSON que lee `guia.js`).
+- **Caso nuevo:** referencia en `dados/casos.json` + pregunta y nombre en los tres `dados/*.json`, en la misma posición; ejecuta `python3 gerar.py`. Si cambia la cantidad de casos, actualiza la tabla "Qué pide la pregunta" en las tres guías.
+- **Prueba rápida:** en el primer caso, pega `{"total_centavos": 1250}` en la respuesta 1 y `{"total_centavos": 1000}` en la 2 → la 1 coincide, la 2 no.
+- **Construir desde cero:** [PLAYBOOK.md](PLAYBOOK.md) (en portugués).
 
 ## Ruta de aprendizaje
 

@@ -1,47 +1,644 @@
-<!doctype html>
+<!DOCTYPE html>
+<!--
+  English guide to the "Uncensored X" kit: links to the AI models in the comparison and a lab with an answer key. Versions: en/ and es/.
+  INEMA v2 guide format (template: inematds/confere-link/guia/). The text is written by hand. The sections between the GERADO markers
+  (model table, lab cases, and JSON settings) are generated from dados/ by `python3 gerar.py`.
+-->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Uncensored X · Compare AI models for your work</title>
-<meta name="description" content="The comparison covers 14 models. Two of the top three run on a PC. Use the catalog to find each model’s link, then test two models on the same task using an answer key and your own criteria for time, cost, and privacy.">
+<title>Uncensored X — Test two AIs on your task before you choose</title>
+<meta name="description" content="A free kit from INEMA. A new AI comes out every week, and you don't know which one to use. Uncensored X brings together links to the 14 models in a comparison, from ones that run on your computer to ones that run in the cloud. The lab checks two AI answers against an answer key in your browser.">
+<meta property="og:title" content="Uncensored X — Test two AIs on your task before you choose">
+<meta property="og:description" content="Links to AI models and a lab with an answer key. Free to use online at inema.club.">
+<meta property="og:image" content="https://inematds.github.io/uncensored-x/guia/assets/banner-en.jpg">
 <link rel="canonical" href="https://inematds.github.io/uncensored-x/guia/en/">
-<link rel="alternate" hreflang="pt" href="https://inematds.github.io/uncensored-x/guia/"><link rel="alternate" hreflang="en" href="https://inematds.github.io/uncensored-x/guia/en/"><link rel="alternate" hreflang="es" href="https://inematds.github.io/uncensored-x/guia/es/">
-<link rel="stylesheet" href="../assets/guia.css">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/uncensored-x/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/uncensored-x/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/uncensored-x/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
+    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .logo{color:var(--amb-t)}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.topo-sec{margin:0}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .quem-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:34px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+
+  /* tabelas */
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;white-space:nowrap}
+  .tabela tr[hidden]{display:none}
+
+  /* links dos modelos */
+  .filtros{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+  .filtros button{min-height:42px;padding:.45em 1em;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--txt);font:600 .9rem Sora,sans-serif;cursor:pointer}
+  .filtros button[aria-pressed="true"]{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tabela-wrap.cat{margin-top:18px}
+  .extras{margin-top:26px;max-width:52em}
+  .extras h3{font-size:1.1rem;margin-bottom:8px}
+  .extras .lnk{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px}
+
+  /* laboratório */
+  .lab{margin-top:28px;max-width:860px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .lab label{display:block;font:600 .9rem Sora,sans-serif;margin-bottom:8px}
+  .lab select{min-height:44px;padding:.4em .8em;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--txt);font:inherit;max-width:100%}
+  .lab .pergunta{margin:16px 0 12px;background:var(--bg2);border-left:4px solid var(--fill);border-radius:10px;padding:14px 16px;overflow-wrap:anywhere}
+  .lab .linha{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+  .lab .linha .btn{min-height:44px;padding:.5em 1.05em}
+  .campos{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0 16px}
+  .campos > div{min-width:0}
+  .campos textarea{width:100%;min-height:140px;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--txt);font:400 .9rem/1.5 "JetBrains Mono",ui-monospace,monospace;resize:vertical}
+  .status{margin-top:8px;font-weight:600;min-height:1.6em}
+  .status[data-state="correct"]{color:var(--ok)}
+  .status[data-state="incorrect"],.status[data-state="invalid"]{color:var(--bad)}
+  .status[data-state="missing"]{color:var(--mut)}
+  .lab details{margin-top:16px}
+  .lab summary{cursor:pointer;font:600 .95rem Sora,sans-serif}
+  .gabarito{margin-top:10px;padding:12px 14px;border-radius:10px;background:var(--bg2);font:500 .9rem/1.5 "JetBrains Mono",ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+
+  /* questões */
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.1rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+  .tresv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px;font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:1180px){ .menu{display:none} }
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos{grid-template-columns:1fr}
+    .duas{grid-template-columns:1fr}
+    .campos{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco,.lab{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+</style>
 </head>
 <body>
-<a class="skip" href="#conteudo">Skip to content</a>
-<header><nav class="wrap">
-<div class="nav-links"><a class="brand" href="https://inema.club/">INEMA.CLUB</a><a class="pro" href="https://inema.pro/">PRO</a></div>
-<div class="nav-links"><a href="#modelos">Links to all 14 models</a><a href="#comecar">Compare two models</a></div>
-<div class="langs"><a href="../index.html" lang="pt">PT</a><a href="../en/index.html" lang="en" aria-current="page">EN</a><a href="../es/index.html" lang="es">ES</a><button class="icon" id="theme" aria-label="Toggle theme" title="Toggle theme" type="button">◐</button></div>
-</nav></header>
-<main class="wrap" id="conteudo">
-<div class="hero">
-<div><strong>UNCENSORED X</strong><h1>Compare AI models for your work</h1><p id="resumo">The comparison covers 14 models. Two of the top three run on a PC. Use the catalog to find each model’s link, then test two models on the same task using an answer key and your own criteria for time, cost, and privacy.</p>
-<div class="actions"><a class="button primary" href="#modelos">Links to all 14 models</a><a class="button" href="#comecar">Compare two models</a></div></div>
-<img src="../assets/hero.jpg" alt="" width="1400" height="788" fetchpriority="high">
-</div>
-<section id="modelos"><h2>Links to all 14 models</h2><p>The categories record how each model appeared in the comparison. Some versions were modified by third parties. In those cases, the link may lead to the original version or family documentation, with different behavior. For example, Gemma 4 26B was tested in the cloud, and its link opens the base version on Ollama.</p><div class="filters"><button type="button" data-filter="all" aria-pressed="true">All</button><button type="button" data-filter="frontier" aria-pressed="false">Frontier cloud model</button><button type="button" data-filter="hosted" aria-pressed="false">Other hosted models</button><button type="button" data-filter="local" aria-pressed="false">Runs on your computer</button></div>
-<div class="table-wrap"><table><thead><tr><th scope="col">Model tested</th><th scope="col">Test category</th>
-<th scope="col">Link destination</th><th scope="col">Passes</th></tr></thead><tbody><tr data-group="hosted"><td>DeepSeek V4.1 Flash</td><td>Other hosted models</td><td><a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash" aria-label="Base model · DeepSeek V4.1 Flash">Base model</a></td><td>51/53</td></tr><tr data-group="local"><td>Gemma 4 12B</td><td>Runs on your computer</td><td><a href="https://ollama.com/library/gemma4:12b" aria-label="Model page · Gemma 4 12B">Model page</a></td><td>47/53</td></tr><tr data-group="local"><td>Qwen 3.8 27B</td><td>Runs on your computer</td><td><a href="https://ollama.com/library/qwen3.8:27b" aria-label="Model page · Qwen 3.8 27B">Model page</a></td><td>47/53</td></tr><tr data-group="hosted"><td>Venice Uncensored 1.2</td><td>Other hosted models</td><td><a href="https://venice.ai/models/venice-uncensored-1-2" aria-label="Model page · Venice Uncensored 1.2">Model page</a></td><td>—</td></tr><tr data-group="hosted"><td>Gemma 4 26B</td><td>Other hosted models</td><td><a href="https://ollama.com/library/gemma4:26b" aria-label="Base model · Gemma 4 26B">Base model</a></td><td>—</td></tr><tr data-group="hosted"><td>GLM 5.3 Flash</td><td>Other hosted models</td><td><a href="https://huggingface.co/zai-org/GLM-5.3-Flash" aria-label="Base model · GLM 5.3 Flash">Base model</a></td><td>—</td></tr><tr data-group="hosted"><td>GLM Large V2</td><td>Other hosted models</td><td><a href="https://docs.z.ai/guides/overview/overview" aria-label="Model family documentation · GLM Large V2">Model family documentation</a></td><td>—</td></tr><tr data-group="local"><td>DeepSeek R1 70B</td><td>Runs on your computer</td><td><a href="https://ollama.com/library/deepseek-r1:70b" aria-label="Base model · DeepSeek R1 70B">Base model</a></td><td>—</td></tr><tr data-group="frontier"><td>ChatGPT · GPT-6.2</td><td>Frontier cloud model</td><td><a href="https://help.openai.com/en/articles/6825453-chatgpt-release-notes" aria-label="Model family documentation · ChatGPT · GPT-6.2">Model family documentation</a></td><td>—</td></tr><tr data-group="frontier"><td>Amazon Ergo 1.0</td><td>Frontier cloud model</td><td><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html" aria-label="Model page · Amazon Ergo 1.0">Model page</a></td><td>—</td></tr><tr data-group="local"><td>Qwen 3.5 4B</td><td>Runs on your computer</td><td><a href="https://ollama.com/library/qwen3.5:4b" aria-label="Base model · Qwen 3.5 4B">Base model</a></td><td>—</td></tr><tr data-group="frontier"><td>Grok 4.7</td><td>Frontier cloud model</td><td><a href="https://docs.x.ai/developers/models/grok-4.7" aria-label="Model page · Grok 4.7">Model page</a></td><td>—</td></tr><tr data-group="frontier"><td>Claude Opus 5.5</td><td>Frontier cloud model</td><td><a href="https://platform.claude.com/docs/en/models/overview" aria-label="Model family documentation · Claude Opus 5.5">Model family documentation</a></td><td>—</td></tr><tr data-group="frontier"><td>Gemini 4</td><td>Frontier cloud model</td><td><a href="https://deepmind.google/models/gemini/" aria-label="Model family documentation · Gemini 4">Model family documentation</a></td><td>—</td></tr></tbody></table></div>
-<div class="extras"><h3>Other models mentioned</h3><p>Claude Fable 5.2 and Opus 4.8 appear in the review demo. Kimi K3 is mentioned in a separate example.</p>
-<a href="https://platform.claude.com/docs/en/models/fable-5-2/whats-new-fable-5-2">Claude Fable 5.2</a>
-<a href="https://platform.claude.com/docs/en/models/overview">Claude Opus 4.8</a>
-<a href="https://www.kimi.com/">Kimi K3</a></div></section>
-<section id="passos"><h2>How to choose a model</h2><img class="grade" src="../assets/grade.jpg" alt="" width="1400" height="788" loading="lazy"><ol class="steps"><li><div><h3>Decide where your text can go</h3><p>A local model runs on your machine. An open-weight model can run locally or be hosted. To assess privacy, check where your text goes and where it’s logged.</p></div></li><li><div><h3>Compare the output before comparing prices</h3><p>Choose a task with a known expected answer. Repeat the same question in fresh chats. Record correct answers, errors, refusals, and partial answers.</p></div></li><li><div><h3>Measure performance where you’ll use the model</h3><p>Record the version, runtime, and cost of each run. For local models, also record memory usage and quantization, which reduces the size of the weights. A server that hosts only the interface can still send your text to the cloud.</p></div></li></ol><p>To get started on your computer, open Ollama and choose a local version that fits in memory. Each model link lists the available versions. <a href="https://ollama.com/download">Ollama</a></p></section>
-<section id="comecar"><h2>Compare two models</h2><p>Choose a test case. Copy the same question into two chats and paste each response below. Your browser checks the JSON against the answer key.</p>
-<div class="test-box"><label for="case">Case</label> <select id="case"><option value="0">Calculation</option><option value="1">Field extraction</option><option value="2">Missing data</option><option value="3">Code review</option></select>
-<blockquote id="prompt">A box contains 8 packages at 125 cents each. Shipping costs 250 cents. Respond only with JSON containing the key total_centavos and an integer value.</blockquote>
-<button type="button" id="copy">Copy question</button> <span id="copy-status" role="status"></span>
-<div class="fields"><div><label for="answer-1">Answer 1</label><textarea id="answer-1" spellcheck="false"></textarea><p class="status" role="status"></p></div><div><label for="answer-2">Answer 2</label><textarea id="answer-2" spellcheck="false"></textarea><p class="status" role="status"></p></div></div><button class="primary" id="check" type="button">Check answers</button>
-<details><summary>View answer key</summary><pre id="expected"></pre></details></div></section>
-<section id="prova"><h2>How to read the results</h2><p>In the comparison, the hosted DeepSeek V4.1 Flash variant passed 51/53 attempts and cost US$0.08 for the batch. Gemma 4 12B and Qwen 3.8 27B each scored 47/53. The 742 responses were judged using criteria specific to each task. The total mixes different kinds of tasks, and local model runtimes were measured on a rented GPU.</p></section>
-<section id="video"><h2>Full video</h2><p>The video is still in production.</p></section>
-<section><h2>Which task would you test first?</h2><div class="actions"><a class="button primary" href="#comecar">Compare two models</a><a href="https://github.com/inematds/uncensored-x/">How to use the kit</a></div></section>
+
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="#top">🧪 Uncensored X</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Sections">
+    <a href="#modelos">Model links</a><a href="#laboratorio">Lab</a><a href="#importantes">Key questions</a><a href="#comecar">Get started</a><a href="#prova">Test results</a>
+  </nav>
+  <span class="lang" aria-label="Language">
+    <a href="../">PT</a>
+    <a class="on" href="./" aria-current="true">EN</a>
+    <a href="../es/">ES</a>
+  </span>
+</div></div>
+
+<!-- ========== HERO ========== -->
+<header class="hero" id="top"><div class="wrap">
+  <div class="h-top">
+    <h1>
+      <span class="marcao"><span class="nm">Uncensored X</span> <span class="esp">Test which AI gets your task right before you choose</span></span><span class="vh">: </span>
+      <span class="manchete"><span class="l">A new AI every week.</span> <span class="l">Which should you use?</span> <span class="l"><em>Test two on your task.</em></span></span>
+    </h1>
+    <p class="lead">Rankings change every week and measure performance on tasks that may differ from yours. Uncensored X links to the models in a comparison, from ones that run on your computer to ones that run in the cloud. In the lab, you ask two AIs the same question and the page checks their answers against the answer key.</p>
+  </div>
+  <figure class="f2"><img src="../assets/banner-en.jpg" alt="Uncensored X helps you find the right AI for your task with model links and a test with an answer key" width="1400" height="788"></figure>
+  <div class="h-bot">
+    <div class="cta">
+      <a class="btn" href="#comecar">Copy the prompt and get started
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+      <a class="btn ghost" href="#laboratorio">Test two AIs now</a>
+    </div>
+    <ul class="fatos">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>It's free. The lab checks your answers in your browser.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>You can test with the AI chats you already use, without installing anything.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Two of the top three models in the comparison run on a computer and each got 47 out of 53 right.</span></li>
+    </ul>
+  </div>
+  <figure class="f1"><img src="../assets/hero.jpg" alt="Mini computer on a desk beside three colorful cartridges and a panel with comparison bars" width="1400" height="788"></figure>
+</div></header>
+
+<main>
+
+<!-- ========== IN ONE SENTENCE ========== -->
+<section id="resumo"><div class="wrap"><div class="col">
+  <p class="kicker">In one sentence</p>
+  <p class="frase"><strong>You want to know which AI gets your task right before you pay for it or send your data elsewhere.</strong> This free kit has three parts.</p>
+  <ul class="tres-j">
+    <li><b>Model links</b> for all 14 models in the comparison, grouped by where they run (Frontier cloud, Other cloud models, or Runs on a computer).</li>
+    <li><b>A lab</b> with four questions and an answer key. You paste answers from two AIs and the page checks them.</li>
+    <li><b>Key questions</b> about where your text goes and what you can learn from the scores.</li>
+  </ul>
+  <p class="mut">Everything runs in your browser. All you need is access to two AIs to compare.</p>
+
+  <h2 style="margin-top:44px">What is an AI model, and what does it mean to run one on your computer?</h2>
+  <p class="sub">A model is the program behind an AI chat that writes the answers. Some run only in the cloud, on servers run by the company that made them. Others have open weights, meaning the model file is available. You can run these on your computer with a program like Ollama, or another company can host them.</p>
+  <p class="analogia"><b>Think of cooking at home or ordering delivery.</b> When you cook at home, the ingredients stay in your kitchen. With delivery, someone else prepares the food. The lab is like a taste test with the same dish, two cooks, and a recipe to check against.</p>
+</div></div></section>
+
+<!-- ========== WHO IT'S FOR ========== -->
+<section id="quem"><div class="wrap">
+  <p class="kicker">Who it's for</p>
+  <h2>It's for you if…</h2>
+  <div class="publicos">
+    <article class="pub"><img class="quem-img" src="../assets/quem-trabalho.jpg" alt="Professional comparing two chat windows side by side on a monitor" loading="lazy" width="760" height="507">
+      <h3>You already use AI at work</h3>
+      <p>You ask AI to calculate, summarize, or pull information from text, and you want to see if another model makes fewer mistakes on the same task.</p>
+      <p class="usa">Use <b>the lab</b></p></article>
+    <article class="pub"><img class="quem-img" src="../assets/quem-privacidade.jpg" alt="Lawyer with folded arms beside a mini computer with a glowing padlock and a closed folder" loading="lazy" width="760" height="507">
+      <h3>Your text needs to stay on your computer</h3>
+      <p>Client data, contracts, medical records. You want a model that runs on your computer, and you want to know if it can handle the work.</p>
+      <p class="usa">Use <b>the “Runs on a computer” filter</b> and <b>the key questions</b></p></article>
+    <article class="pub"><img class="quem-img" src="../assets/quem-custo.jpg" alt="Business owner studying a chart on a tablet beside a stopwatch and some coins" loading="lazy" width="760" height="507">
+      <h3>You pay for AI and want to spend less</h3>
+      <p>Before switching subscriptions, you want to see whether a cheaper or open model can get your task right.</p>
+      <p class="usa">Use <b>the scores</b> and <b>the lab</b></p></article>
+  </div>
+</div></section>
+
+<!-- ========== HOW IT WORKS ========== -->
+<section id="passos"><div class="wrap">
+  <figure class="largo topo-sec"><img src="../assets/banner-grade-en.jpg" alt="Test before you choose. Check where your text goes, find the model links, ask the same question, check the answer key in your browser, and weigh time and cost before you decide." loading="lazy" width="1400" height="788"></figure>
+  <hr class="risco">
+  <p class="kicker">How it works</p>
+  <h2>How to compare two AIs in 4 steps</h2>
+  <p class="sub">You do three steps. The page checks the answers in less than a second.</p>
+  <div class="passos">
+    <article class="passo">
+      <header><span class="n">1</span><h3>Choose two models</h3></header>
+      <div class="quem"><span class="tag">You</span><p>Filter the list by where the models run and pick two. You can use the chats you already have.</p></div>
+      <p class="porque"><span>Why</span>Comparing two at a time makes it easier to see the difference.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">2</span><h3>Ask both the same question</h3></header>
+      <div class="quem"><span class="tag">You</span><p>Choose a case in the lab, copy the question, and paste it into a new conversation in each chat.</p></div>
+      <p class="porque"><span>Why</span>A fresh conversation keeps earlier messages from affecting the answer.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">3</span><h3>The page checks the answer key</h3></header>
+      <div class="quem"><span class="tag prog">The program</span><p>Paste both answers and click “Check answers.” The page reads the JSON, the data format requested in the question, and compares it with the correct answer in your browser.</p></div>
+      <p class="porque"><span>Why</span>The correct answer is set before the test, so the result depends on accuracy.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">4</span><h3>Record the results and decide</h3></header>
+      <div class="quem"><span class="tag">You</span><p>Record the time, cost, and version of each model. Then repeat the test with a task from your work that has a known answer.</p></div>
+      <p class="porque"><span>Why</span>Check accuracy first. Then weigh time, cost, and where your text goes.</p>
+    </article>
+  </div>
+</div></section>
+
+<!-- ========== MODEL LINKS ========== -->
+<section id="modelos"><div class="wrap">
+  <p class="kicker">Model links</p>
+  <h2>The 14 models in the comparison, with a link to each</h2>
+  <p class="sub">The category shows how each model was tested. Third parties modified some versions. In those cases, the link opens the original version or the family documentation. The original version can behave differently.</p>
+  <div class="filtros" role="group" aria-label="Filter models">
+    <button type="button" data-filter="all" aria-pressed="true">All</button>
+    <button type="button" data-filter="frontier" aria-pressed="false">Frontier cloud</button>
+    <button type="button" data-filter="hosted" aria-pressed="false">Other cloud models</button>
+    <button type="button" data-filter="local" aria-pressed="false">Runs on a computer</button>
+  </div>
+  <div class="tabela-wrap cat">
+  <table class="tabela">
+    <thead><tr><th scope="col">Model in the comparison</th><th scope="col">Test category</th><th scope="col">Where the link goes</th><th scope="col">Correct answers</th></tr></thead>
+    <tbody><!-- GERADO:tabela -->
+<tr data-group="hosted"><th scope="row">DeepSeek V4.1 Flash</th><td>Other hosted models</td><td><a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash" target="_blank" rel="noopener" aria-label="Base model · DeepSeek V4.1 Flash">Base model</a></td><td>51/53</td></tr>
+<tr data-group="local"><th scope="row">Gemma 4 12B</th><td>Runs on your computer</td><td><a href="https://ollama.com/library/gemma4:12b" target="_blank" rel="noopener" aria-label="Model page · Gemma 4 12B">Model page</a></td><td>47/53</td></tr>
+<tr data-group="local"><th scope="row">Qwen 3.8 27B</th><td>Runs on your computer</td><td><a href="https://ollama.com/library/qwen3.8:27b" target="_blank" rel="noopener" aria-label="Model page · Qwen 3.8 27B">Model page</a></td><td>47/53</td></tr>
+<tr data-group="hosted"><th scope="row">Venice Uncensored 1.2</th><td>Other hosted models</td><td><a href="https://venice.ai/models/venice-uncensored-1-2" target="_blank" rel="noopener" aria-label="Model page · Venice Uncensored 1.2">Model page</a></td><td>—</td></tr>
+<tr data-group="hosted"><th scope="row">Gemma 4 26B</th><td>Other hosted models</td><td><a href="https://ollama.com/library/gemma4:26b" target="_blank" rel="noopener" aria-label="Base model · Gemma 4 26B">Base model</a></td><td>—</td></tr>
+<tr data-group="hosted"><th scope="row">GLM 5.3 Flash</th><td>Other hosted models</td><td><a href="https://huggingface.co/zai-org/GLM-5.3-Flash" target="_blank" rel="noopener" aria-label="Base model · GLM 5.3 Flash">Base model</a></td><td>—</td></tr>
+<tr data-group="hosted"><th scope="row">GLM Large V2</th><td>Other hosted models</td><td><a href="https://docs.z.ai/guides/overview/overview" target="_blank" rel="noopener" aria-label="Model family documentation · GLM Large V2">Model family documentation</a></td><td>—</td></tr>
+<tr data-group="local"><th scope="row">DeepSeek R1 70B</th><td>Runs on your computer</td><td><a href="https://ollama.com/library/deepseek-r1:70b" target="_blank" rel="noopener" aria-label="Base model · DeepSeek R1 70B">Base model</a></td><td>—</td></tr>
+<tr data-group="frontier"><th scope="row">ChatGPT · GPT-6.2</th><td>Frontier cloud model</td><td><a href="https://help.openai.com/en/articles/6825453-chatgpt-release-notes" target="_blank" rel="noopener" aria-label="Model family documentation · ChatGPT · GPT-6.2">Model family documentation</a></td><td>—</td></tr>
+<tr data-group="frontier"><th scope="row">Amazon Ergo 1.0</th><td>Frontier cloud model</td><td><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html" target="_blank" rel="noopener" aria-label="Model page · Amazon Ergo 1.0">Model page</a></td><td>—</td></tr>
+<tr data-group="local"><th scope="row">Qwen 3.5 4B</th><td>Runs on your computer</td><td><a href="https://ollama.com/library/qwen3.5:4b" target="_blank" rel="noopener" aria-label="Base model · Qwen 3.5 4B">Base model</a></td><td>—</td></tr>
+<tr data-group="frontier"><th scope="row">Grok 4.7</th><td>Frontier cloud model</td><td><a href="https://docs.x.ai/developers/models/grok-4.7" target="_blank" rel="noopener" aria-label="Model page · Grok 4.7">Model page</a></td><td>—</td></tr>
+<tr data-group="frontier"><th scope="row">Claude Opus 5.5</th><td>Frontier cloud model</td><td><a href="https://platform.claude.com/docs/en/models/overview" target="_blank" rel="noopener" aria-label="Model family documentation · Claude Opus 5.5">Model family documentation</a></td><td>—</td></tr>
+<tr data-group="frontier"><th scope="row">Gemini 4</th><td>Frontier cloud model</td><td><a href="https://deepmind.google/models/gemini/" target="_blank" rel="noopener" aria-label="Model family documentation · Gemini 4">Model family documentation</a></td><td>—</td></tr>
+<!-- /GERADO:tabela --></tbody>
+  </table>
+  </div>
+  <div class="extras">
+    <h3>Other models mentioned</h3>
+    <p class="mut">Claude Fable 5.2 and Opus 4.8 appear in the review demo. Kimi K3 is mentioned in a separate example.</p>
+    <p class="lnk"><a href="https://platform.claude.com/docs/en/models/fable-5-2/whats-new-fable-5-2" target="_blank" rel="noopener">Claude Fable 5.2</a><a href="https://platform.claude.com/docs/en/models/overview" target="_blank" rel="noopener">Claude Opus 4.8</a><a href="https://www.kimi.com/" target="_blank" rel="noopener">Kimi K3</a></p>
+    <p class="mut" style="margin-top:14px">The simplest way to run a model on your computer is with <a href="https://ollama.com/download" target="_blank" rel="noopener">Ollama</a>, a free program that downloads and runs models. Each model link shows the available versions.</p>
+  </div>
+</div></section>
+
+<!-- ========== THE LAB ========== -->
+<section id="laboratorio"><div class="wrap">
+  <p class="kicker">The lab</p>
+  <h2>Test two AIs with the same question</h2>
+  <p class="sub">Choose a case. Copy the question into two chats, then paste each answer below. The lab checks the answers against the answer key in your browser. Everything you paste stays on the page.</p>
+  <div class="lab">
+    <label for="case">Case</label>
+    <select id="case"><!-- GERADO:casos --><option value="0">Calculation</option><option value="1">Field extraction</option><option value="2">Missing data</option><option value="3">Code review</option><!-- /GERADO:casos --></select>
+    <p class="pergunta" id="prompt"></p>
+    <div class="linha"><button class="btn ghost" type="button" id="copy">Copy the question</button><span id="copy-status" role="status"></span></div>
+    <div class="campos">
+      <div><label for="answer-1">Answer 1</label><textarea id="answer-1" spellcheck="false"></textarea><p class="status" role="status"></p></div>
+      <div><label for="answer-2">Answer 2</label><textarea id="answer-2" spellcheck="false"></textarea><p class="status" role="status"></p></div>
+    </div>
+    <button class="btn" id="check" type="button">Check answers</button>
+    <details><summary>See the answer key</summary><div class="gabarito" id="expected"></div></details>
+  </div>
+
+  <div class="tabela-wrap">
+  <table class="tabela">
+    <thead><tr><th>Case</th><th>What the question asks</th><th>What the answer key checks</th></tr></thead>
+    <tbody>
+      <tr><th>Calculation</th><td>the total cost of a purchase including shipping</td><td>the exact amount in cents</td></tr>
+      <tr><th>Extract fields</th><td>pull the order, item, and quantity from a line of text</td><td>all three fields, with the quantity as a number</td></tr>
+      <tr><th>Missing data</th><td>the delivery city, which the text leaves out</td><td>a missing value (null) for the delivery city</td></tr>
+      <tr><th>Review code</th><td>the error that occurs when you average an empty list</td><td>the exact error name and the absence of a result</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div></section>
+
+<!-- ========== KEY QUESTIONS ========== -->
+<section id="importantes"><div class="wrap">
+  <p class="kicker">Key questions</p>
+  <h2>Three questions to ask before you choose</h2>
+
+  <div class="questao">
+  <h3 class="q-tit"><span>1</span>Does running a model on your computer keep your text private?</h3>
+  <p class="sub">It depends on where your text goes. A local model runs on your machine. A model with open weights can run on your computer or be hosted by another company. Even a server that only hosts the chat interface can send your text to the cloud.</p>
+  <figure class="largo"><img src="../assets/grade.jpg" alt="Mini computer, memory, storage drive, router, stopwatch, and a stack of tokens on pedestals" loading="lazy" width="1400" height="788"></figure>
+  <div class="duas">
+    <div class="bloco">
+      <h3>Check where your text goes</h3>
+      <p>Before you paste sensitive text, check where it goes and where it is stored. The “Runs on a computer” filter shows the models that ran locally in the comparison.</p>
+    </div>
+    <div class="bloco">
+      <h3>What determines whether a model fits</h3>
+      <p>It depends on your available memory and the model's quantization, which reduces the size of the weights (the model file). Each model link shows the available versions. Choose one that fits in your memory.</p>
+    </div>
+  </div>
+  <p class="analogia"><b>Think of your kitchen at home.</b> It's private, but if you send the recipe through an app, someone else handles it along the way. Follow the recipe from the app to the stove.</p>
+  </div>
+
+  <div class="questao">
+  <h3 class="q-tit"><span>2</span>Do the comparison scores apply to my task?</h3>
+  <p class="sub">They're a starting point. The comparison evaluated 742 answers using criteria that varied by task. The total combines different types of tasks.</p>
+  <div class="duas">
+    <div class="bloco">
+      <h3>What the scores show</h3>
+      <p class="medido">The hosted version of DeepSeek V4.1 Flash passed 51 out of 53 attempts and cost US$ 0,08 for the batch. Gemma 4 12B and Qwen 3.8 27B, which run on a computer, each got 47 out of 53.</p>
+    </div>
+    <div class="bloco">
+      <h3>What to check yourself</h3>
+      <ul class="lista">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><div><strong>How each model handles your task</strong><span>Repeat the test with a question from your work that has a known answer.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><div><strong>How long it takes on your computer</strong><span>The comparison measured local model speeds on a rented GPU (a server graphics card).</span></div></li>
+      </ul>
+    </div>
+  </div>
+  <p class="analogia"><b>Think of a restaurant rating.</b> The rating in the app can help you choose, but tasting the dish tells you whether you like it.</p>
+  </div>
+
+  <div class="questao">
+  <h3 class="q-tit"><span>3</span>Does the link open the same version that was tested?</h3>
+  <p class="sub">It depends on the model. Third parties modified some of the versions in the comparison. In those cases, the link opens the original version or the family documentation. The original version can behave differently.</p>
+  <div class="duas">
+    <div class="bloco">
+      <h3>What each link label means</h3>
+      <ul class="lista sim">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Model page</strong><span>Opens the page for that specific model.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Base model</strong><span>Opens the original version before any third-party changes.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Family documentation</strong><span>Opens the provider's documentation for several related models.</span></div></li>
+      </ul>
+    </div>
+    <div class="bloco">
+      <h3>One example</h3>
+      <p>The comparison tested Gemma 4 26B in the cloud. The link opens the base version in Ollama.</p>
+      <p class="mut">Use the lab to test the version you'll use.</p>
+    </div>
+  </div>
+  <p class="analogia"><b>Think of a familiar recipe.</b> The restaurant around the corner can make a dish with the same name and season it differently.</p>
+  </div>
+</div></section>
+
+<!-- ========== BEFORE YOU START ========== -->
+<section id="precisa"><div class="wrap">
+  <p class="kicker">Before you start</p>
+  <h2>What you need and what the kit can tell you</h2>
+  <div class="duas">
+    <div class="bloco">
+      <h3>What you need</h3>
+      <ul class="lista sim">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Access to two AIs to compare.</strong><span>You can use the chats you already have or choose others from the list.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>A browser.</strong><span>The lab checks answers on this page. It was tested in Chromium on Linux on December 9, 2026.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Ollama and enough memory for models you run on your computer.</strong><span>Ollama is free. Your available memory determines which version fits on your machine.</span></div></li>
+      </ul>
+    </div>
+    <div class="bloco">
+      <h3>What you need to check</h3>
+      <ul class="lista">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><div><strong>Which AI works best for you.</strong><span>The kit shows scores from one comparison and helps you run your own test.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><div><strong>Whether the link opens the exact version tested.</strong><span>Third parties modified some versions.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><div><strong>How much time and money your test takes.</strong><span>The lab checks whether the answer matches the answer key. You record time and cost yourself.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><div><strong>Whether your text stays private.</strong><span>Running the model on your computer helps. Check where your text goes.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- ========== GET STARTED ========== -->
+<section id="comecar"><div class="wrap"><div class="col">
+  <p class="kicker">Get started</p>
+  <h2>To get started, paste this prompt into your AI</h2>
+  <ol class="tres">
+    <li><p>Open <a href="https://claude.com/product/claude-code" target="_blank" rel="noopener">Claude Code</a> or <a href="https://developers.openai.com/codex" target="_blank" rel="noopener">Codex</a> in a folder of your choice.</p></li>
+    <li><p>Paste the prompt. The AI reads the kit and asks which task you want to test and whether the text for that task can leave your computer.</p></li>
+    <li><p>Approve the suggestions that make sense to you. Then test the two suggested models in the <a href="#laboratorio">lab</a> on this page.</p></li>
+  </ol>
+  <div class="pedido">
+    <div class="pedido-barra">
+      <p>Just copy this text and let the AI read it.</p>
+      <button class="btn" id="copiar" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span id="copiarTxt">Copy the prompt</span></button>
+    </div>
+<pre id="pedidoTxt">Read the repository at https://github.com/inematds/uncensored-x, including the README, the model list, and the lab cases. Explain in plain language what the catalog and the lab do. Then ask me which task from my work I want to test and whether the text for that task can leave my computer. Based on my answers, suggest two models from the catalog to compare and explain why. Wait for my approval before installing or changing anything. Once I approve, help me write a question for my task and its expected answer in JSON, using the same format as the kit's cases, so I can run the same test on both models. If I want to run a model on my computer, first check how much memory I have and which version will fit.</pre>
+  </div>
+  <span class="vh" id="aviso" role="status" aria-live="polite"></span>
+  <div class="cartoes3">
+    <div class="bloco"><h3>Want to test without installing anything?</h3><p class="mut"><a href="#laboratorio">Use the lab in this guide.</a></p></div>
+    <div class="bloco"><h3>Where can I download it?</h3><p class="mut">You can use the kit directly on this page, which includes the model list and the cases. You can also get it from <a href="https://github.com/inematds/uncensored-x" target="_blank" rel="noopener">github.com/inematds/uncensored-x</a>.</p></div>
+    <div class="bloco"><h3>Where are the technical details?</h3><p class="mut">The <a href="https://github.com/inematds/uncensored-x/blob/main/README.en.md#technical-installation" target="_blank" rel="noopener">README</a> covers the commands, files, and steps for adding a case. To build the kit from scratch, see the <a href="https://github.com/inematds/uncensored-x/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">playbook (in Portuguese)</a>.</p></div>
+  </div>
+</div></div></section>
+
+<!-- ========== VIDEO ========== -->
+<section id="video"><div class="wrap">
+  <p class="kicker">Video</p>
+  <h2>Prefer to watch? The video is in production</h2>
+  <!-- VIDEO: entra o explicavideo do projeto quando publicado -->
+  <p class="sub">The kit video will appear here when it's ready.</p>
+</div></section>
+
+<!-- ========== TEST RESULTS ========== -->
+<section id="prova"><div class="wrap">
+  <p class="kicker">Test results</p>
+  <h2>What the comparison measured</h2>
+  <div class="numeros">
+    <div class="numero"><b>51/53</b><span>correct answers from the hosted version of DeepSeek V4.1 Flash, at US$ 0,08 for the whole batch.</span></div>
+    <div class="numero"><b>47/53</b><span>correct answers each for Gemma 4 12B and Qwen 3.8 27B. Both run on a computer.</span></div>
+    <div class="numero"><b>742</b><span>answers evaluated using criteria that varied by task.</span></div>
+    <div class="numero"><b>4</b><span>lab cases with an answer key in this guide, checked in the browser on December 9, 2026.</span></div>
+  </div>
+  <p class="sub" style="font-size:.93rem">These results come from the comparison that inspired the kit. The total combines different types of tasks, and the comparison measured local model speeds on a rented GPU. The numbers apply to those test conditions.</p>
+</div></section>
+
+<!-- ========== QUESTIONS ========== -->
+<section id="perguntas"><div class="wrap"><div class="col">
+  <p class="kicker">Questions</p>
+  <h2>Questions before you start</h2>
+  <div class="faq">
+    <details><summary>Do I need to know how to code?</summary><p>You can test in the lab by copying the question into both chats and pasting their answers here. You only need to code if you want to add a new case to the kit.</p></details>
+    <details><summary>Does it cost anything?</summary><p>The kit is free and open. Each model has its own terms. Models that run on your computer are free to use, while cloud models may charge.</p></details>
+    <details><summary>Does the lab send my answers anywhere?</summary><p>Everything you paste stays on this page. The check runs in your browser.</p></details>
+    <details><summary>What does “uncensored” mean?</summary><p>It means “without censorship.” Here it refers to models adjusted to refuse fewer requests, such as Venice Uncensored 1.2 in the list. The lab uses an answer key to measure accuracy, regardless of how often a model refuses requests.</p></details>
+    <details><summary>Can I test with a task of my own?</summary><p>Yes. With the prompt above, the AI helps you write the question and expected answer in the same format. The README shows where to add your case to the lab.</p></details>
+    <details><summary>Which model runs on my computer?</summary><p>Use the “Runs on a computer” filter in the model list. Each link shows the available versions. Choose one that fits in your memory.</p></details>
+  </div>
+</div></div></section>
+
+<!-- ========== CLOSING ========== -->
+<section class="fecho"><div class="wrap">
+  <h2>Which task from your work would you test first?</h2>
+  <p>The Uncensored X kit is free to use online at <a href="https://inema.club" target="_blank" rel="noopener">inema.club</a>.</p>
+  <div class="cta"><a class="btn" href="#laboratorio">Test two AIs now</a></div>
+  <p class="tresv"><a href="https://github.com/inematds/uncensored-x/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">Build from scratch (playbook) (in Portuguese)</a><a href="https://github.com/inematds/uncensored-x/blob/main/README.en.md#technical-installation" target="_blank" rel="noopener">Technical installation</a><a href="https://github.com/inematds/uncensored-x" target="_blank" rel="noopener">The kit on GitHub</a></p>
+</div></section>
+
 </main>
-<footer><div class="wrap"><a class="brand" href="https://inema.club/">INEMA.CLUB</a> · <a href="https://github.com/inematds/uncensored-x/">Repository</a></div></footer>
-<script type="application/json" id="settings">{"text": {"title": "Compare AI models for your work", "summary": "The comparison covers 14 models. Two of the top three run on a PC. Use the catalog to find each model’s link, then test two models on the same task using an answer key and your own criteria for time, cost, and privacy.", "catalog": "Links to all 14 models", "catalog_intro": "The categories record how each model appeared in the comparison. Some versions were modified by third parties. In those cases, the link may lead to the original version or family documentation, with different behavior. For example, Gemma 4 26B was tested in the cloud, and its link opens the base version on Ollama.", "model": "Model tested", "group": "Test category", "link": "Link destination", "score": "Passes", "all": "All", "local": "Runs on your computer", "hosted": "Other hosted models", "frontier": "Frontier cloud model", "base": "Base model", "family": "Model family documentation", "product": "Model page", "extra_heading": "Other models mentioned", "extra": "Claude Fable 5.2 and Opus 4.8 appear in the review demo. Kimi K3 is mentioned in a separate example.", "roadmap": "How to choose a model", "steps": [["Decide where your text can go", "A local model runs on your machine. An open-weight model can run locally or be hosted. To assess privacy, check where your text goes and where it’s logged."], ["Compare the output before comparing prices", "Choose a task with a known expected answer. Repeat the same question in fresh chats. Record correct answers, errors, refusals, and partial answers."], ["Measure performance where you’ll use the model", "Record the version, runtime, and cost of each run. For local models, also record memory usage and quantization, which reduces the size of the weights. A server that hosts only the interface can still send your text to the cloud."]], "test": "Compare two models", "test_intro": "Choose a test case. Copy the same question into two chats and paste each response below. Your browser checks the JSON against the answer key.", "copy": "Copy question", "copied": "Question copied", "copy_failed": "Select the question and copy it manually.", "answer": "Answer", "evaluate": "Check answers", "correct": "Matches the answer key.", "incorrect": "The output differs from the answer key.", "invalid": "The output must contain valid JSON.", "missing": "Paste an answer to check it.", "expected": "View answer key", "case_names": ["Calculation", "Field extraction", "Missing data", "Code review"], "prompts": ["A box contains 8 packages at 125 cents each. Shipping costs 250 cents. Respond only with JSON containing the key total_centavos and an integer value.", "Read this line: order P-14; item caderno; quantity 2. Respond only with JSON using the keys pedido, item, and quantidade. The value of quantidade must be an integer.", "Order P-21 was paid for on May 5. The text does not specify the delivery city. Respond only with JSON containing the key cidade, using null when the data is missing.", "A Python function uses return sum(valores) / len(valores). For the input [], what error occurs, and is a numeric value returned? Respond only with JSON using the keys erro (the exact exception name) and retorno (null if no value is returned)."], "reading": "How to read the results", "figures": "In the comparison, the hosted DeepSeek V4.1 Flash variant passed 51/53 attempts and cost US$0.08 for the batch. Gemma 4 12B and Qwen 3.8 27B each scored 47/53. The 742 responses were judged using criteria specific to each task. The total mixes different kinds of tasks, and local model runtimes were measured on a rented GPU.", "video": "Full video", "video_pending": "The video is still in production.", "video_open": "Watch the full video", "repo": "Repository", "toggle": "Toggle theme", "skip": "Skip to content", "technical": "How to use the kit", "end": "Which task would you test first?", "case": "Case", "local_start": "To get started on your computer, open Ollama and choose a local version that fits in memory. Each model link lists the available versions."}, "cases": [{"total_centavos": 1250}, {"pedido": "P-14", "item": "caderno", "quantidade": 2}, {"cidade": null}, {"erro": "ZeroDivisionError", "retorno": null}]}</script>
+
+<footer><div class="wrap">
+  <nav aria-label="Footer">
+    <span>Uncensored X · a kit from INEMA</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/uncensored-x" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Light theme</button>
+</div></footer>
+
+<!-- GERADO:settings --><script type="application/json" id="settings">{"text": {"prompts": ["A box contains 8 packages at 125 cents each. Shipping costs 250 cents. Respond only with JSON containing the key total_centavos and an integer value.", "Read this line: order P-14; item caderno; quantity 2. Respond only with JSON using the keys pedido, item, and quantidade. The value of quantidade must be an integer.", "Order P-21 was paid for on May 5. The text does not specify the delivery city. Respond only with JSON containing the key cidade, using null when the data is missing.", "A Python function uses return sum(valores) / len(valores). For the input [], what error occurs, and is a numeric value returned? Respond only with JSON using the keys erro (the exact exception name) and retorno (null if no value is returned)."], "case_names": ["Calculation", "Field extraction", "Missing data", "Code review"], "copied": "Question copied", "copy_failed": "Select the question and copy it manually.", "correct": "Matches the answer key.", "incorrect": "The output differs from the answer key.", "invalid": "The output must contain valid JSON.", "missing": "Paste an answer to check it."}, "cases": [{"total_centavos": 1250}, {"pedido": "P-14", "item": "caderno", "quantidade": 2}, {"cidade": null}, {"erro": "ZeroDivisionError", "retorno": null}]}</script><!-- /GERADO:settings -->
+<script>
+/* Textos da interface (traduzir nas versões en/ e es/) */
+var T={temaClaro:'Light theme',temaEscuro:'Dark theme',copiado:'Copied',avisoCopiado:'Prompt copied.',selecione:'Select and copy the text'};
+(function(){
+  var K='uncensored-x-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? T.temaEscuro : T.temaClaro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=T.copiado; av.textContent=T.avisoCopiado; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=T.selecione; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+})();
+</script>
 <script src="../assets/guia.js" defer></script>
 </body>
 </html>

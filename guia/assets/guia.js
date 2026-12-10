@@ -1,22 +1,10 @@
+/* Filtro da tabela dos modelos + laboratório (confere a resposta JSON contra o gabarito, no navegador).
+   Os textos e o gabarito vêm do JSON #settings, preenchido por gerar.py. O tema fica no script da página. */
 (() => {
-  const root = document.documentElement;
-  const settings = JSON.parse(document.querySelector('#settings').textContent);
+  const node = document.querySelector('#settings');
+  if (!node) return;
+  const settings = JSON.parse(node.textContent);
   const text = settings.text;
-  const themeButton = document.querySelector('#theme');
-
-  function setTheme(theme) {
-    root.dataset.theme = theme;
-    themeButton.setAttribute('aria-pressed', String(theme === 'light'));
-  }
-
-  try { setTheme(localStorage.getItem('uncensored-x-theme') || 'dark'); }
-  catch { setTheme('dark'); }
-
-  themeButton.addEventListener('click', () => {
-    const theme = root.dataset.theme === 'light' ? 'dark' : 'light';
-    setTheme(theme);
-    try { localStorage.setItem('uncensored-x-theme', theme); } catch {}
-  });
 
   const filters = Array.from(document.querySelectorAll('[data-filter]'));
   const rows = Array.from(document.querySelectorAll('[data-group]'));
@@ -33,17 +21,20 @@
   const prompt = document.querySelector('#prompt');
   const expected = document.querySelector('#expected');
   const copied = document.querySelector('#copy-status');
-  const answers = Array.from(document.querySelectorAll('textarea'));
-  const statuses = Array.from(document.querySelectorAll('.status'));
+  const copyButton = document.querySelector('#copy');
+  const checkButton = document.querySelector('#check');
+  if (!selection || !prompt || !expected || !copied || !copyButton || !checkButton) return;
+  const answers = Array.from(document.querySelectorAll('#laboratorio textarea'));
+  const statuses = Array.from(document.querySelectorAll('#laboratorio .status'));
 
   function showCase() {
     const index = Number(selection.value);
     prompt.textContent = text.prompts[index];
     expected.textContent = JSON.stringify(settings.cases[index], null, 2);
     copied.textContent = '';
-    for (const node of statuses) {
-      node.removeAttribute('data-state');
-      node.textContent = '';
+    for (const status of statuses) {
+      status.removeAttribute('data-state');
+      status.textContent = '';
     }
     for (const answer of answers) answer.value = '';
   }
@@ -63,20 +54,20 @@
   }
 
   selection.addEventListener('change', showCase);
-  document.querySelector('#copy').addEventListener('click', async () => {
+  copyButton.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(prompt.textContent);
       copied.textContent = text.copied;
     } catch {
       const range = document.createRange();
       range.selectNodeContents(prompt);
-      const selection = window.getSelection();
-      selection.removeAllRanges();
-      selection.addRange(range);
+      const current = window.getSelection();
+      current.removeAllRanges();
+      current.addRange(range);
       copied.textContent = text.copy_failed;
     }
   });
-  document.querySelector('#check').addEventListener('click', () => {
+  checkButton.addEventListener('click', () => {
     const key = settings.cases[Number(selection.value)];
     answers.forEach((answer, index) => {
       const state = compare(answer.value, key);

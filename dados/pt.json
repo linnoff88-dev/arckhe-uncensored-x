@@ -1,70 +1,27 @@
 {
-  "title": "Compare modelos de IA no seu trabalho",
-  "summary": "Catorze modelos aparecem no comparativo. Dois dos três primeiros rodam no computador. Use o catálogo para achar os links de cada modelo e teste dois deles com a mesma tarefa, um gabarito e os seus próprios critérios de tempo, custo e privacidade.",
-  "catalog": "Links dos 14 modelos",
-  "catalog_intro": "As categorias registram como cada modelo entrou no comparativo. Algumas versões foram modificadas por terceiros. Nesses casos, o link pode levar à versão original ou à documentação da família, com comportamento diferente. Por exemplo, o Gemma 4 26B foi testado via nuvem e o link abre a versão-base no Ollama.",
-  "model": "Modelo no comparativo",
-  "group": "Categoria no teste",
-  "link": "Destino",
-  "score": "Aprovações",
-  "all": "Todos",
-  "local": "Roda no computador",
-  "hosted": "Outros modelos na nuvem",
-  "frontier": "Nuvem de ponta",
-  "base": "Modelo-base",
-  "family": "Documentação da família",
-  "product": "Página do modelo",
-  "extra_heading": "Modelos citados fora da tabela",
-  "extra": "Claude Fable 5.2 e Opus 4.8 aparecem na demonstração de revisão. Kimi K3 é citado em um exemplo à parte.",
-  "roadmap": "Como escolher um modelo",
-  "steps": [
-    [
-      "Defina onde o texto pode circular",
-      "Um modelo local roda na sua máquina. Um modelo de pesos abertos pode rodar localmente ou ser hospedado. Para avaliar privacidade, confira o trajeto do texto e onde ele fica registrado."
-    ],
-    [
-      "Compare a saída antes do preço",
-      "Escolha uma tarefa que já tenha resposta esperada. Repita a mesma pergunta em conversas novas. Registre resposta certa, erro, recusa e resposta parcial."
-    ],
-    [
-      "Meça no ambiente em que vai usar",
-      "Anote a versão, o tempo e o custo da execução. Para modelos locais, registre também a memória e a quantização, que reduz o tamanho dos pesos. Um servidor que só hospeda a interface ainda pode mandar seu texto para a nuvem."
-    ]
-  ],
-  "test": "Compare dois modelos",
-  "test_intro": "Escolha um caso. Copie a mesma pergunta para dois chats e cole cada resposta abaixo. O gabarito confere o JSON no seu navegador.",
-  "copy": "Copiar pergunta",
-  "copied": "Pergunta copiada",
-  "copy_failed": "Selecione a pergunta e copie manualmente.",
-  "answer": "Resposta",
-  "evaluate": "Conferir respostas",
-  "correct": "Confere com o gabarito.",
-  "incorrect": "A saída difere do gabarito.",
-  "invalid": "A saída precisa conter JSON válido.",
-  "missing": "Cole uma resposta para conferir.",
-  "expected": "Ver gabarito",
-  "case_names": [
-    "Cálculo",
-    "Extrair campos",
-    "Dado ausente",
-    "Revisar código"
-  ],
   "prompts": [
     "Uma caixa tem 8 pacotes a 125 centavos cada. O frete custa 250 centavos. Responda apenas em JSON com a chave total_centavos e um número inteiro.",
     "Leia a linha: pedido P-14; item caderno; quantidade 2. Responda apenas com JSON e as chaves pedido, item e quantidade. A quantidade deve ser um número inteiro.",
     "O pedido P-21 foi pago em 5 de maio. O texto não informa a cidade de entrega. Responda apenas em JSON com a chave cidade, usando null quando o dado estiver ausente.",
     "Uma função Python usa return sum(valores) / len(valores). Para a entrada [], qual erro ocorre e há retorno numérico? Responda apenas em JSON com a chave erro (nome exato da exceção) e retorno (null se não há retorno)."
   ],
-  "reading": "Como ler o placar",
-  "figures": "No teste apresentado, a variante hospedada do DeepSeek V4.1 Flash passou em 51/53 tentativas e custou US$ 0,08 pelo lote. Gemma 4 12B e Qwen 3.8 27B obtiveram 47/53 cada. As 742 respostas foram avaliadas com critérios que variavam por tarefa. O total combina tarefas de tipos diferentes, e os tempos dos modelos locais foram medidos numa GPU alugada.",
-  "video": "Vídeo completo",
-  "video_pending": "A publicação do vídeo está em produção.",
-  "video_open": "Assistir ao vídeo completo",
-  "repo": "Repositório",
-  "toggle": "Alternar tema",
-  "skip": "Pular para o conteúdo",
-  "technical": "Como usar o kit",
-  "end": "Qual tarefa você colocaria à prova primeiro?",
-  "case": "Caso",
-  "local_start": "Para começar no computador, abra o Ollama e escolha um modelo com edição local que caiba na sua memória. O link de cada modelo mostra as versões disponíveis."
+  "case_names": [
+    "Cálculo",
+    "Extrair campos",
+    "Dado ausente",
+    "Revisar código"
+  ],
+  "copied": "Pergunta copiada",
+  "copy_failed": "Selecione a pergunta e copie manualmente.",
+  "correct": "Confere com o gabarito.",
+  "incorrect": "A saída difere do gabarito.",
+  "invalid": "A saída precisa conter JSON válido.",
+  "missing": "Cole uma resposta para conferir.",
+  "all": "Todos",
+  "local": "Roda no computador",
+  "hosted": "Outros modelos na nuvem",
+  "frontier": "Nuvem de ponta",
+  "base": "Modelo-base",
+  "family": "Documentação da família",
+  "product": "Página do modelo"
 }
