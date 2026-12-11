@@ -1,6 +1,6 @@
 # Uncensored X
 
-[![Uncensored X: the right AI for your task](guia/assets/banner-en.jpg)](https://inematds.github.io/uncensored-x/guia/en/)
+[![Uncensored X: the right AI for your task](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-uncensored-x/guia/en/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -14,14 +14,14 @@ You want to know which AI gets your task right before you pay for it or send you
 
 ## 📖 Guide
 
-Full guide (what it is, who it's for, model links, lab and questions): **https://inematds.github.io/uncensored-x/guia/en/**
+Full guide (what it is, who it's for, model links, lab and questions): **https://linnoff88-dev.github.io/arckhe-uncensored-x/guia/en/**
 
 ## Start with your AI
 
 Open Claude Code or Codex in a folder of yours and paste:
 
 ```text
-Read the repository https://github.com/inematds/uncensored-x (the README, the model list and the lab cases). Explain in plain language what the catalog and the lab do. Then ask me which task from my work I want to test and whether the text of that task can leave my computer. Based on my answers, suggest two models from the catalog to compare and tell me why. Don't install or change anything before I say yes. Once I say yes: help me write a question from my task with the expected answer in JSON, in the same format as the kit's cases, so I can run the same test on both models. If I want to run a model on my computer, first check how much memory I have and which version fits.
+Read the repository https://github.com/linnoff88-dev/arckhe-uncensored-x (the README, the model list and the lab cases). Explain in plain language what the catalog and the lab do. Then ask me which task from my work I want to test and whether the text of that task can leave my computer. Based on my answers, suggest two models from the catalog to compare and tell me why. Don't install or change anything before I say yes. Once I say yes: help me write a question from my task with the expected answer in JSON, in the same format as the kit's cases, so I can run the same test on both models. If I want to run a model on my computer, first check how much memory I have and which version fits.
 ```
 
 In the comparison, the hosted DeepSeek V4.1 Flash variant passed 51/53 (US$0.08 for the batch), and Gemma 4 12B and Qwen 3.8 27B, which run on a computer, passed 47/53 each. The 742 responses were judged with criteria that varied by task; the numbers describe the conditions of that test. The guide shows which links lead to the base version and which to the family documentation.
@@ -44,7 +44,7 @@ Who does it: 🧠 you · ⚙️ script · 🤖 Claude Code/Codex.
 The kit uses Python 3.9 or later only to update the pages from `dados/`. The pages open directly in the browser.
 
 ```sh
-git clone https://github.com/inematds/uncensored-x.git
+git clone https://github.com/linnoff88-dev/arckhe-uncensored-x.git
 cd uncensored-x
 python3 gerar.py
 python3 -m http.server 8000
@@ -53,7 +53,7 @@ python3 -m http.server 8000
 Open `http://localhost:8000/guia/en/`.
 
 - **Files:** link targets live in `dados/modelos.json`, lab and label texts in `dados/pt.json`, `dados/en.json` and `dados/es.json`, and the answer key in `dados/casos.json`.
-- **What `gerar.py` does:** the guide text (`guia/index.html`, `guia/en/`, `guia/es/`) is hand-written in the INEMA v2 standard. The script only replaces what sits between the markers `<!-- GERADO:tabela -->`, `<!-- GERADO:casos -->` and `<!-- GERADO:settings -->` (table rows, lab options and the JSON read by `guia.js`).
+- **What `gerar.py` does:** the guide text (`guia/index.html`, `guia/en/`, `guia/es/`) is hand-written in the ARCKHÉ AI v2 standard. The script only replaces what sits between the markers `<!-- GERADO:tabela -->`, `<!-- GERADO:casos -->` and `<!-- GERADO:settings -->` (table rows, lab options and the JSON read by `guia.js`).
 - **New case:** answer key in `dados/casos.json` + question and name in the three `dados/*.json`, in the same position; run `python3 gerar.py`. If the number of cases changes, update the "What the question asks" table in the three guides.
 - **Quick test:** in the first case, paste `{"total_centavos": 1250}` as answer 1 and `{"total_centavos": 1000}` as answer 2 → 1 matches, 2 differs.
 - **Build from scratch:** [PLAYBOOK.md](PLAYBOOK.md) (in Portuguese).

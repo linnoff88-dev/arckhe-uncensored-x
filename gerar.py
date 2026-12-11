@@ -1,6 +1,6 @@
 """Preenche, nas três páginas do guia, os trechos gerados a partir de dados/.
 
-O texto do guia é escrito à mão (padrão INEMA v2). Só o que vem dos dados é gerado aqui, entre marcas:
+O texto do guia é escrito à mão (padrão ARCKHÉ AI v2). Só o que vem dos dados é gerado aqui, entre marcas:
   <!-- GERADO:tabela -->   linhas da tabela dos modelos (dados/modelos.json)
   <!-- GERADO:casos -->    opções do seletor de casos do laboratório (case_names de dados/<idioma>.json)
   <!-- GERADO:settings --> JSON lido por guia/assets/guia.js (textos do laboratório + gabarito de dados/casos.json)

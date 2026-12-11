@@ -1,6 +1,6 @@
 # Uncensored X
 
-[![Uncensored X: a IA certa para a sua tarefa](guia/assets/banner.jpg)](https://inematds.github.io/uncensored-x/guia/)
+[![Uncensored X: a IA certa para a sua tarefa](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-uncensored-x/guia/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -14,14 +14,14 @@ Você quer saber qual IA acerta a sua tarefa antes de pagar por ela ou de mandar
 
 ## 📖 Guia de uso
 
-Guia completo (o que é, para quem, links dos modelos, laboratório e perguntas): **https://inematds.github.io/uncensored-x/guia/**
+Guia completo (o que é, para quem, links dos modelos, laboratório e perguntas): **https://linnoff88-dev.github.io/arckhe-uncensored-x/guia/**
 
 ## Comece pela sua IA
 
 Abra o Claude Code ou o Codex numa pasta sua e cole:
 
 ```text
-Leia o repositório https://github.com/inematds/uncensored-x (o README, a lista de modelos e os casos do laboratório). Me explique em linguagem simples o que o catálogo e o laboratório fazem. Depois me pergunte qual tarefa do meu trabalho eu quero testar e se o texto dessa tarefa pode sair do meu computador. Com as minhas respostas, sugira dois modelos do catálogo para comparar e diga por quê. Não instale nem mude nada antes do meu sim. Com o meu sim: me ajude a escrever uma pergunta da minha tarefa com a resposta esperada em JSON, no mesmo formato dos casos do kit, para eu fazer o mesmo teste nos dois modelos. Se eu quiser rodar um modelo no meu computador, confira antes quanta memória eu tenho e qual versão cabe.
+Leia o repositório https://github.com/linnoff88-dev/arckhe-uncensored-x (o README, a lista de modelos e os casos do laboratório). Me explique em linguagem simples o que o catálogo e o laboratório fazem. Depois me pergunte qual tarefa do meu trabalho eu quero testar e se o texto dessa tarefa pode sair do meu computador. Com as minhas respostas, sugira dois modelos do catálogo para comparar e diga por quê. Não instale nem mude nada antes do meu sim. Com o meu sim: me ajude a escrever uma pergunta da minha tarefa com a resposta esperada em JSON, no mesmo formato dos casos do kit, para eu fazer o mesmo teste nos dois modelos. Se eu quiser rodar um modelo no meu computador, confira antes quanta memória eu tenho e qual versão cabe.
 ```
 
 No comparativo, a variante hospedada do DeepSeek V4.1 Flash teve 51/53 aprovações (US$ 0,08 pelo lote) e Gemma 4 12B e Qwen 3.8 27B, que rodam no computador, 47/53 cada. As 742 respostas foram avaliadas com critérios que variavam por tarefa; os números descrevem as condições daquele teste. O guia diz quais links levam à versão-base e quais à documentação da família.
@@ -44,7 +44,7 @@ Quem faz: 🧠 você · ⚙️ script · 🤖 Claude Code/Codex.
 O kit usa Python 3.9 ou posterior só para atualizar as páginas a partir de `dados/`. As páginas abrem direto no navegador.
 
 ```sh
-git clone https://github.com/inematds/uncensored-x.git
+git clone https://github.com/linnoff88-dev/arckhe-uncensored-x.git
 cd uncensored-x
 python3 gerar.py
 python3 -m http.server 8000
@@ -53,7 +53,7 @@ python3 -m http.server 8000
 Abra `http://localhost:8000/guia/`.
 
 - **Arquivos:** os destinos ficam em `dados/modelos.json`, os textos do laboratório e dos rótulos em `dados/pt.json`, `dados/en.json` e `dados/es.json` e o gabarito em `dados/casos.json`.
-- **O que o `gerar.py` faz:** o texto do guia (`guia/index.html`, `guia/en/`, `guia/es/`) é escrito à mão no padrão INEMA v2. O script troca só os trechos entre as marcas `<!-- GERADO:tabela -->`, `<!-- GERADO:casos -->` e `<!-- GERADO:settings -->` (linhas da tabela, opções do laboratório e o JSON lido pelo `guia.js`).
+- **O que o `gerar.py` faz:** o texto do guia (`guia/index.html`, `guia/en/`, `guia/es/`) é escrito à mão no padrão ARCKHÉ AI v2. O script troca só os trechos entre as marcas `<!-- GERADO:tabela -->`, `<!-- GERADO:casos -->` e `<!-- GERADO:settings -->` (linhas da tabela, opções do laboratório e o JSON lido pelo `guia.js`).
 - **Caso novo:** gabarito em `dados/casos.json` + pergunta e nome nos três `dados/*.json`, na mesma posição; rode `python3 gerar.py`. Se mudar a quantidade de casos, ajuste a tabela "O que a pergunta pede" nos três guias.
 - **Teste rápido:** no caso "Cálculo", cole `{"total_centavos": 1250}` na resposta 1 e `{"total_centavos": 1000}` na 2 → a 1 confere, a 2 difere.
 - **Construir do zero:** [PLAYBOOK.md](PLAYBOOK.md).

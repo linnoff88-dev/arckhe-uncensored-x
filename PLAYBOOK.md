@@ -1,6 +1,6 @@
 # PLAYBOOK — Uncensored X, da pasta vazia ao catálogo com laboratório
 
-Guia (o que é e por que importa): https://inematds.github.io/uncensored-x/guia/ · Kit pronto: https://github.com/inematds/uncensored-x
+Guia (o que é e por que importa): https://linnoff88-dev.github.io/arckhe-uncensored-x/guia/ · Kit pronto: https://github.com/linnoff88-dev/arckhe-uncensored-x
 
 ## 1. O que você vai construir
 
@@ -44,7 +44,7 @@ Quem faz: 🧠 você · ⚙️ script · 🤖 Claude Code/Codex.
 ### Passo 1 — Criar a pasta e os dados (🧠)
 
 ```bash
-mkdir -p ~/projetos/uncensored-x/dados ~/projetos/uncensored-x/guia/assets && cd ~/projetos/uncensored-x
+mkdir -p ~/projetos/arckhe-uncensored-x/dados ~/projetos/arckhe-uncensored-x/guia/assets && cd ~/projetos/uncensored-x
 ```
 
 Escreva `dados/modelos.json` com uma linha por modelo, por exemplo:
@@ -63,7 +63,7 @@ Conferência: `python3 -c "import json;print(len(json.load(open('dados/modelos.j
 Pedido para o Claude Code ou o Codex, aberto na pasta:
 
 ```text
-Crie guia/index.html no padrão de guia INEMA (copie o CSS e o esqueleto de https://github.com/inematds/confere-link/tree/main/guia).
+Crie guia/index.html no padrão de guia ARCKHÉ AI (copie o CSS e o esqueleto de https://github.com/linnoff88-dev/confere-link/tree/main/guia).
 Na seção #modelos, deixe uma tabela com <tbody> vazio entre <!-- GERADO:tabela --> e <!-- /GERADO:tabela -->, e os botões de filtro com data-filter="all|frontier|hosted|local".
 Na seção #laboratorio, um <select id="case"> entre <!-- GERADO:casos --> e <!-- /GERADO:casos -->, um bloco #prompt, um botão #copy, duas <textarea> com um <p class="status"> cada, o botão #check e um bloco #expected.
 No fim, <script type="application/json" id="settings"> entre <!-- GERADO:settings --> e <!-- /GERADO:settings -->. Não ponha comando de terminal na página.
@@ -75,7 +75,7 @@ No fim, <script type="application/json" id="settings"> entre <!-- GERADO:setting
 Assim o texto do guia (escrito à mão) e os dados (gerados) não se atropelam.
 
 ```bash
-curl -fsSLO https://raw.githubusercontent.com/inematds/uncensored-x/main/gerar.py
+curl -fsSLO https://raw.githubusercontent.com/linnoff88-dev/arckhe-uncensored-x/main/gerar.py
 python3 gerar.py
 ```
 
@@ -88,7 +88,7 @@ aceita a resposta pura ou dentro de um bloco de código, faz `JSON.parse` e comp
 (mesmo número de chaves, mesmos valores). Resultado: confere, difere, JSON inválido ou resposta vazia.
 
 ```bash
-curl -fsSL -o guia/assets/guia.js https://raw.githubusercontent.com/inematds/uncensored-x/main/guia/assets/guia.js
+curl -fsSL -o guia/assets/guia.js https://raw.githubusercontent.com/linnoff88-dev/arckhe-uncensored-x/guia/assets/guia.js
 ```
 
 ### Passo 5 — Testar (⚙️)
@@ -103,7 +103,7 @@ Repita em `/guia/en/` e `/guia/es/`.
 
 ### Passo 6 — Publicar (🧠)
 
-Commit e push; o GitHub Pages serve a raiz do repo e o guia fica em `https://<conta>.github.io/uncensored-x/guia/`.
+Commit e push; o GitHub Pages serve a raiz do repo e o guia fica em `https://<conta>.github.io/arckhe-uncensored-x/guia/`.
 
 ## 5. Mudar um caso ou um modelo
 

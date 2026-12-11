@@ -1,22 +1,23 @@
 <!DOCTYPE html>
 <!--
   English guide to the "Uncensored X" kit: links to the AI models in the comparison and a lab with an answer key. Versions: en/ and es/.
-  INEMA v2 guide format (template: inematds/confere-link/guia/). The text is written by hand. The sections between the GERADO markers
+  ARCKHÉ AI v2 guide format (template: linnoff88-dev/confere-link/guia/). The text is written by hand. The sections between the GERADO markers
   (model table, lab cases, and JSON settings) are generated from dados/ by `python3 gerar.py`.
 -->
 <html lang="en">
 <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Uncensored X — Test two AIs on your task before you choose</title>
-<meta name="description" content="A free kit from INEMA. A new AI comes out every week, and you don't know which one to use. Uncensored X brings together links to the 14 models in a comparison, from ones that run on your computer to ones that run in the cloud. The lab checks two AI answers against an answer key in your browser.">
+<meta name="description" content="A free kit from ARCKHÉ AI. A new AI comes out every week, and you don't know which one to use. Uncensored X brings together links to the 14 models in a comparison, from ones that run on your computer to ones that run in the cloud. The lab checks two AI answers against an answer key in your browser.">
 <meta property="og:title" content="Uncensored X — Test two AIs on your task before you choose">
-<meta property="og:description" content="Links to AI models and a lab with an answer key. Free to use online at inema.club.">
-<meta property="og:image" content="https://inematds.github.io/uncensored-x/guia/assets/banner-en.jpg">
-<link rel="canonical" href="https://inematds.github.io/uncensored-x/guia/en/">
-<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/uncensored-x/guia/">
-<link rel="alternate" hreflang="en" href="https://inematds.github.io/uncensored-x/guia/en/">
-<link rel="alternate" hreflang="es" href="https://inematds.github.io/uncensored-x/guia/es/">
+<meta property="og:description" content="Links to AI models and a lab with an answer key. Free to use online at arckhe.">
+<meta property="og:image" content="https://linnoff88-dev.github.io/arckhe-uncensored-x/guia/assets/banner-en.jpg">
+<link rel="canonical" href="https://linnoff88-dev.github.io/arckhe-uncensored-x/guia/en/">
+<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-uncensored-x/guia/">
+<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-uncensored-x/guia/en/">
+<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-uncensored-x/guia/es/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -24,18 +25,18 @@
   :root{
     --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
     --txt:#e9e9ee; --mut:#9a9aa6;
-    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
-    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
-    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
-    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    --fill:#6C67BD; --tinta:#0a0a14; --amb-t:#6C67BD; --amb:#6C67BD;
+    --link:#6C67BD; --foco:#6C67BD; --dica:#16161e; --dica-b:#6C67BD;
+    --sky:#697B93; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#6C67BD;
     color-scheme:dark;
   }
   body.light{
     --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
     --txt:#1a1a22; --mut:#5b5b68;
-    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
-    --dica:#FEF9C3; --dica-b:#EAB308;
-    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --amb-t:#1a1a22; --amb:#6C67BD; --link:#6C67BD; --foco:#1a1a22;
+    --dica:#6C67BD; --dica-b:#6C67BD;
+    --sky:#697B93; --pro:#b45309; --azul:#0b63c4;
     --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
     color-scheme:light;
   }
@@ -46,7 +47,7 @@
   h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
   p{margin:0}
   a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  body.light a{text-decoration-color:#6C67BD;text-decoration-thickness:3px}
   :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
   svg{flex:none}
   code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
@@ -60,7 +61,7 @@
   .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
   .marca{display:inline-flex;align-items:center;gap:7px}
   .marca .logo{color:var(--amb-t)}
-  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .marca .arckhe{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
   .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
   .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
   .lang{display:inline-flex;gap:2px}
@@ -73,11 +74,11 @@
   .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
   .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
   .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
-  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#6C67BD 55%);padding:0 .2em}
   .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
   .manchete .l{display:block;text-wrap:balance}
   .manchete em{font-style:normal;color:var(--amb-t)}
-  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#6C67BD 62%)}
   .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
   .cta{display:flex;flex-wrap:wrap;gap:12px}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
@@ -222,7 +223,7 @@
   footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
   footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
   footer a{color:var(--mut)}
-  footer a.inema{color:var(--sky)}
+  footer a.arckhe{color:var(--sky)}
   .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
 
   @media (max-width:1180px){ .menu{display:none} }
@@ -256,9 +257,7 @@
   <span class="marca">
     <a class="logo" href="#top">🧪 Uncensored X</a>
     <span class="sep" aria-hidden="true">|</span>
-    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
-    <span class="sep" aria-hidden="true">-</span>
-    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+    <a class="arckhe" href="https://linnoff88-dev.github.io/arckhe-uncensored-x" target="_blank" rel="noopener">ARCKHÉ AI</a>
   </span>
   <nav class="menu" aria-label="Sections">
     <a href="#modelos">Model links</a><a href="#laboratorio">Lab</a><a href="#importantes">Key questions</a><a href="#comecar">Get started</a><a href="#prova">Test results</a>
@@ -538,13 +537,13 @@
       <button class="btn" id="copiar" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span id="copiarTxt">Copy the prompt</span></button>
     </div>
-<pre id="pedidoTxt">Read the repository at https://github.com/inematds/uncensored-x, including the README, the model list, and the lab cases. Explain in plain language what the catalog and the lab do. Then ask me which task from my work I want to test and whether the text for that task can leave my computer. Based on my answers, suggest two models from the catalog to compare and explain why. Wait for my approval before installing or changing anything. Once I approve, help me write a question for my task and its expected answer in JSON, using the same format as the kit's cases, so I can run the same test on both models. If I want to run a model on my computer, first check how much memory I have and which version will fit.</pre>
+<pre id="pedidoTxt">Read the repository at https://github.com/linnoff88-dev/arckhe-uncensored-x, including the README, the model list, and the lab cases. Explain in plain language what the catalog and the lab do. Then ask me which task from my work I want to test and whether the text for that task can leave my computer. Based on my answers, suggest two models from the catalog to compare and explain why. Wait for my approval before installing or changing anything. Once I approve, help me write a question for my task and its expected answer in JSON, using the same format as the kit's cases, so I can run the same test on both models. If I want to run a model on my computer, first check how much memory I have and which version will fit.</pre>
   </div>
   <span class="vh" id="aviso" role="status" aria-live="polite"></span>
   <div class="cartoes3">
     <div class="bloco"><h3>Want to test without installing anything?</h3><p class="mut"><a href="#laboratorio">Use the lab in this guide.</a></p></div>
-    <div class="bloco"><h3>Where can I download it?</h3><p class="mut">You can use the kit directly on this page, which includes the model list and the cases. You can also get it from <a href="https://github.com/inematds/uncensored-x" target="_blank" rel="noopener">github.com/inematds/uncensored-x</a>.</p></div>
-    <div class="bloco"><h3>Where are the technical details?</h3><p class="mut">The <a href="https://github.com/inematds/uncensored-x/blob/main/README.en.md#technical-installation" target="_blank" rel="noopener">README</a> covers the commands, files, and steps for adding a case. To build the kit from scratch, see the <a href="https://github.com/inematds/uncensored-x/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">playbook (in Portuguese)</a>.</p></div>
+    <div class="bloco"><h3>Where can I download it?</h3><p class="mut">You can use the kit directly on this page, which includes the model list and the cases. You can also get it from <a href="https://github.com/linnoff88-dev/arckhe-uncensored-x" target="_blank" rel="noopener">github.com/linnoff88-dev/arckhe-uncensored-x</a>.</p></div>
+    <div class="bloco"><h3>Where are the technical details?</h3><p class="mut">The <a href="https://github.com/linnoff88-dev/arckhe-uncensored-x/blob/main/README.en.md#technical-installation" target="_blank" rel="noopener">README</a> covers the commands, files, and steps for adding a case. To build the kit from scratch, see the <a href="https://github.com/linnoff88-dev/arckhe-uncensored-x/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">playbook (in Portuguese)</a>.</p></div>
   </div>
 </div></div></section>
 
@@ -586,18 +585,18 @@
 <!-- ========== CLOSING ========== -->
 <section class="fecho"><div class="wrap">
   <h2>Which task from your work would you test first?</h2>
-  <p>The Uncensored X kit is free to use online at <a href="https://inema.club" target="_blank" rel="noopener">inema.club</a>.</p>
+  <p>The Uncensored X kit is free to use online at <a href="https://linnoff88-dev.github.io/arckhe-uncensored-x" target="_blank" rel="noopener">arckhe</a>.</p>
   <div class="cta"><a class="btn" href="#laboratorio">Test two AIs now</a></div>
-  <p class="tresv"><a href="https://github.com/inematds/uncensored-x/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">Build from scratch (playbook) (in Portuguese)</a><a href="https://github.com/inematds/uncensored-x/blob/main/README.en.md#technical-installation" target="_blank" rel="noopener">Technical installation</a><a href="https://github.com/inematds/uncensored-x" target="_blank" rel="noopener">The kit on GitHub</a></p>
+  <p class="tresv"><a href="https://github.com/linnoff88-dev/arckhe-uncensored-x/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">Build from scratch (playbook) (in Portuguese)</a><a href="https://github.com/linnoff88-dev/arckhe-uncensored-x/blob/main/README.en.md#technical-installation" target="_blank" rel="noopener">Technical installation</a><a href="https://github.com/linnoff88-dev/arckhe-uncensored-x" target="_blank" rel="noopener">The kit on GitHub</a></p>
 </div></section>
 
 </main>
 
 <footer><div class="wrap">
   <nav aria-label="Footer">
-    <span>Uncensored X · a kit from INEMA</span>
-    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
-    <a href="https://github.com/inematds/uncensored-x" target="_blank" rel="noopener">GitHub</a>
+    <span>Uncensored X · a kit from ARCKHÉ AI</span>
+    <a class="arckhe" href="https://linnoff88-dev.github.io/arckhe-uncensored-x" target="_blank" rel="noopener">ARCKHÉ AI</a>
+    <a href="https://github.com/linnoff88-dev/arckhe-uncensored-x" target="_blank" rel="noopener">GitHub</a>
   </nav>
   <button class="tema" id="tema" type="button">Light theme</button>
 </div></footer>
