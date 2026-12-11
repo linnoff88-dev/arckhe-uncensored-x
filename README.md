@@ -6,6 +6,8 @@
 
 > Toda semana sai IA nova. Você não sabe qual usar. **Teste duas na sua tarefa.**
 
+[Vídeo completo](https://www.youtube.com/watch?v=va2G713L_gw)
+
 ## O que é
 
 Você quer saber qual IA acerta a sua tarefa antes de pagar por ela ou de mandar os seus dados para fora. Este kit gratuito traz três coisas: **os links dos modelos** (os 14 do comparativo, cada um com o link e o lugar onde roda: nuvem de ponta, outros na nuvem ou no computador); **o laboratório** (quatro perguntas com gabarito: você cola a resposta de duas IAs e a página confere); e **as perguntas certas** (onde o seu texto circula, o que o placar mede e o que ele não mede). Tudo roda no navegador. Você só precisa de acesso a duas IAs para comparar.

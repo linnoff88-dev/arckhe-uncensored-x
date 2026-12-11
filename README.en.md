@@ -6,6 +6,8 @@
 
 > A new AI every week. Which should you use? **Test two on your task.**
 
+[Full video](https://www.youtube.com/watch?v=va2G713L_gw)
+
 ## What it is
 
 You want to know which AI gets your task right before you pay for it or send your data outside. This free kit brings three things: **the model links** (the 14 from the comparison, each with its link and where it runs: frontier cloud, other cloud models or on a computer); **the lab** (four questions with an answer key: you paste the answers from two AIs and the page checks them); and **the right questions** (where your text goes, what the scoreboard measures and what it doesn't). Everything runs in the browser. You only need access to two AIs to compare.
